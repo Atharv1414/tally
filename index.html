@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tally: accessible data-display components for React</title>
+    <meta name="description" content="Accessible, animated data-display components for React dashboards: rolling numbers, sparklines, stat cards, meters and heatmaps. Copy and paste, or install with the shadcn CLI." />
+    <meta property="og:title" content="Tally: numbers people can read" />
+    <meta property="og:description" content="Accessible, animated data-display components for React dashboards." />
+    <meta property="og:image" content="https://atharv1414.github.io/tally/social.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <script>
+      // Apply a saved theme before first paint, so there is no flash.
+      try {
+        var t = localStorage.getItem('tally-theme')
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t)
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/site/main.tsx"></script>
+  </body>
+</html>

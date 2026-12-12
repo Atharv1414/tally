@@ -1,0 +1,90 @@
+.tally-spark {
+  --tally-spark-color: var(--tally-spark, var(--tally-accent));
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  color: var(--tally-spark-color);
+}
+
+.tally-spark svg {
+  display: block;
+  overflow: visible;
+}
+
+.tally-spark__line {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.tally-spark__area {
+  fill: currentcolor;
+  opacity: 0.14;
+}
+
+.tally-spark__dot {
+  fill: currentcolor;
+  stroke: var(--tally-surface);
+  stroke-width: 1.5;
+}
+
+.tally-spark__cursor {
+  stroke: var(--tally-muted);
+  stroke-width: 1;
+  stroke-dasharray: 2 2;
+}
+
+.tally-spark--draw .tally-spark__line {
+  stroke-dasharray: 1;
+  animation: tally-spark-draw var(--tally-duration, 600ms) var(--tally-ease, ease-out) both;
+}
+
+.tally-spark--draw .tally-spark__area,
+.tally-spark--draw .tally-spark__dot {
+  animation: tally-spark-fade var(--tally-duration, 600ms) ease-out both;
+}
+
+.tally-spark--interactive {
+  cursor: crosshair;
+  touch-action: pan-y;
+  border-radius: 3px;
+}
+
+.tally-spark--interactive:focus-visible {
+  outline: 2px solid var(--tally-focus);
+  outline-offset: 3px;
+}
+
+.tally-spark__tip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  z-index: 1;
+  padding: 2px 6px;
+  font-size: 12px;
+  color: var(--tally-surface);
+  white-space: nowrap;
+  pointer-events: none;
+  background: var(--tally-fg);
+  border-radius: 4px;
+  transform: translateX(-50%);
+}
+
+@keyframes tally-spark-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes tally-spark-fade {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tally-spark--draw .tally-spark__line,
+  .tally-spark--draw .tally-spark__area,
+  .tally-spark--draw .tally-spark__dot {
+    animation: none;
+  }
+}

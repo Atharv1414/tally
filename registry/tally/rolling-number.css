@@ -1,0 +1,34 @@
+.tally-roll {
+  display: inline-flex;
+  line-height: 1.15;
+}
+
+.tally-roll__track {
+  display: inline-flex;
+}
+
+.tally-roll__col {
+  display: inline-block;
+  height: 1.15em;
+  overflow: hidden;
+}
+
+.tally-roll__reel {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--tally-digit, 0) * -10%));
+  transition: transform var(--tally-roll-duration, 600ms) var(--tally-ease, ease-out);
+}
+
+.tally-roll__reel > span,
+.tally-roll__static {
+  display: block;
+  height: 1.15em;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tally-roll__reel {
+    transition: none;
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "tally",
+  "homepage": "https://atharv1414.github.io/tally/",
+  "items": [
+    {
+      "name": "tally-base",
+      "type": "registry:lib",
+      "title": "Tally base",
+      "description": "Colour and motion tokens, a screen-reader-only class, and the reduced-motion and number-format helpers every Tally component uses.",
+      "files": [
+        {
+          "path": "registry/tally/tally.css",
+          "type": "registry:file",
+          "target": "@components/tally/tally.css"
+        },
+        {
+          "path": "registry/tally/tally-motion.ts",
+          "type": "registry:lib",
+          "target": "@components/tally/tally-motion.ts"
+        }
+      ]
+    },
+    {
+      "name": "rolling-number",
+      "type": "registry:ui",
+      "title": "Rolling Number",
+      "description": "A number whose digits roll into place like an odometer. Screen readers hear the value once.",
+      "registryDependencies": [
+        "https://atharv1414.github.io/tally/r/tally-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/tally/rolling-number.tsx",
+          "type": "registry:ui",
+          "target": "@components/tally/rolling-number.tsx"
+        },
+        {
+          "path": "registry/tally/rolling-number.css",
+          "type": "registry:file",
+          "target": "@components/tally/rolling-number.css"
+        }
+      ],
+      "categories": [
+        "numbers"
+      ]
+    },
+    {
+      "name": "delta",
+      "type": "registry:ui",
+      "title": "Delta",
+      "description": "A change badge that says up or down in words, with colour for good or bad news.",
+      "registryDependencies": [
+        "https://atharv1414.github.io/tally/r/tally-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/tally/delta.tsx",
+          "type": "registry:ui",
+          "target": "@components/tally/delta.tsx"
+        },
+        {
+          "path": "registry/tally/delta.css",
+          "type": "registry:file",
+          "target": "@components/tally/delta.css"
+        }
+      ],
+      "categories": [
+        "numbers"
+      ]
+    },
+    {
+      "name": "sparkline",
+      "type": "registry:ui",
+      "title": "Sparkline",
+      "description": "A small trend line with a spoken summary. Optional keyboard and pointer scrubbing.",
+      "registryDependencies": [
+        "https://atharv1414.github.io/tally/r/tally-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/tally/sparkline.tsx",
+          "type": "registry:ui",
+          "target": "@components/tally/sparkline.tsx"
+        },
+        {
+          "path": "registry/tally/sparkline.css",
+          "type": "registry:file",
+          "target": "@components/tally/sparkline.css"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
+      "name": "stat-card",
+      "type": "registry:ui",
+      "title": "Stat Card",
+      "description": "A headline number with its change and trend, grouped under its label.",
+      "registryDependencies": [
+        "https://atharv1414.github.io/tally/r/tally-base.json",
+        "https://atharv1414.github.io/tally/r/rolling-number.json",
+        "https://atharv1414.github.io/tally/r/delta.json",
+        "https://atharv1414.github.io/tally/r/sparkline.json"
+      ],
+      "files": [
+        {
+          "path": "registry/tally/stat-card.tsx",
+          "type": "registry:ui",
+          "target": "@components/tally/stat-card.tsx"
+        },
+        {
+          "path": "registry/tally/stat-card.css",
+          "type": "registry:file",
+          "target": "@components/tally/stat-card.css"
+        }
+      ],
+      "categories": [
+        "data-display"
+      ]
+    },
+    {
+      "name": "progress-ring",
+      "type": "registry:ui",
+      "title": "Progress Ring",
+      "description": "A circular progressbar with a spoken value and custom centre text.",
+      "registryDependencies": [
+        "https://atharv1414.github.io/tally/r/tally-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/tally/progress-ring.tsx",
+          "type": "registry:ui",
+          "target": "@components/tally/progress-ring.tsx"
+        },
+        {
+          "path": "registry/tally/progress-ring.css",
+          "type": "registry:file",
+          "target": "@components/tally/progress-ring.css"
+        }
+      ],
+      "categories": [
+        "progress"
+      ]
+    },
+    {
+      "name": "threshold-meter",
+      "type": "registry:ui",
+      "title": "Threshold Meter",
+      "description": "A styleable meter with low and high marks that names the zone out loud.",
+      "registryDependencies": [
+        "https://atharv1414.github.io/tally/r/tally-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/tally/threshold-meter.tsx",
+          "type": "registry:ui",
+          "target": "@components/tally/threshold-meter.tsx"
+        },
+        {
+          "path": "registry/tally/threshold-meter.css",
+          "type": "registry:file",
+          "target": "@components/tally/threshold-meter.css"
+        }
+      ],
+      "categories": [
+        "progress"
+      ]
+    },
+    {
+      "name": "bar-list",
+      "type": "registry:ui",
+      "title": "Bar List",
+      "description": "A ranked list with a bar behind each row. Still a real list with real numbers.",
+      "registryDependencies": [
+        "https://atharv1414.github.io/tally/r/tally-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/tally/bar-list.tsx",
+          "type": "registry:ui",
+          "target": "@components/tally/bar-list.tsx"
+        },
+        {
+          "path": "registry/tally/bar-list.css",
+          "type": "registry:file",
+          "target": "@components/tally/bar-list.css"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
+      "name": "split-bar",
+      "type": "registry:ui",
+      "title": "Split Bar",
+      "description": "One bar split into parts, with a legend that carries the numbers.",
+      "registryDependencies": [
+        "https://atharv1414.github.io/tally/r/tally-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/tally/split-bar.tsx",
+          "type": "registry:ui",
+          "target": "@components/tally/split-bar.tsx"
+        },
+        {
+          "path": "registry/tally/split-bar.css",
+          "type": "registry:file",
+          "target": "@components/tally/split-bar.css"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
+      "name": "activity-grid",
+      "type": "registry:ui",
+      "title": "Activity Grid",
+      "description": "A calendar heatmap built as an ARIA grid: one Tab stop, arrow keys, every day a sentence.",
+      "registryDependencies": [
+        "https://atharv1414.github.io/tally/r/tally-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/tally/activity-grid.tsx",
+          "type": "registry:ui",
+          "target": "@components/tally/activity-grid.tsx"
+        },
+        {
+          "path": "registry/tally/activity-grid.css",
+          "type": "registry:file",
+          "target": "@components/tally/activity-grid.css"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
+      "name": "live-value",
+      "type": "registry:ui",
+      "title": "Live Value",
+      "description": "A value from a live feed that flashes on change and announces at a calm pace.",
+      "registryDependencies": [
+        "https://atharv1414.github.io/tally/r/tally-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/tally/live-value.tsx",
+          "type": "registry:ui",
+          "target": "@components/tally/live-value.tsx"
+        },
+        {
+          "path": "registry/tally/live-value.css",
+          "type": "registry:file",
+          "target": "@components/tally/live-value.css"
+        }
+      ],
+      "categories": [
+        "numbers"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+.tally-heat {
+  --tally-heat-size: 12px;
+  --tally-heat-gap: 3px;
+  display: grid;
+  gap: 8px;
+  max-width: 100%;
+  font-size: 0.75rem;
+  color: var(--tally-muted);
+}
+
+.tally-heat__scroll {
+  max-width: 100%;
+  padding: 2px;
+  overflow-x: auto;
+}
+
+.tally-heat__months,
+.tally-heat__row {
+  display: grid;
+  grid-template-columns: 32px repeat(var(--tally-weeks, 26), var(--tally-heat-size));
+  gap: var(--tally-heat-gap);
+}
+
+.tally-heat__months {
+  margin-bottom: 4px;
+}
+
+.tally-heat__months span {
+  overflow: visible;
+  white-space: nowrap;
+}
+
+.tally-heat__months span:first-child {
+  grid-column-start: 2;
+}
+
+.tally-heat__grid {
+  display: grid;
+  gap: var(--tally-heat-gap);
+}
+
+.tally-heat__day {
+  line-height: var(--tally-heat-size);
+}
+
+.tally-heat__cell {
+  display: inline-block;
+  width: var(--tally-heat-size);
+  height: var(--tally-heat-size);
+  background: var(--tally-heat-0);
+  border-radius: 2px;
+  outline: 1px solid color-mix(in srgb, var(--tally-fg) 6%, transparent);
+  outline-offset: -1px;
+}
+
+.tally-heat__cell[data-level="1"] { background: var(--tally-heat-1); }
+.tally-heat__cell[data-level="2"] { background: var(--tally-heat-2); }
+.tally-heat__cell[data-level="3"] { background: var(--tally-heat-3); }
+.tally-heat__cell[data-level="4"] { background: var(--tally-heat-4); }
+
+.tally-heat__cell--empty {
+  visibility: hidden;
+}
+
+.tally-heat__cell[data-active],
+.tally-heat__cell:focus-visible {
+  outline: 2px solid var(--tally-focus);
+  outline-offset: 1px;
+}
+
+.tally-heat__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 1.5em;
+}
+
+.tally-heat__tip {
+  color: var(--tally-fg);
+}
+
+.tally-heat__legend {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+}

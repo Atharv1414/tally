@@ -1,0 +1,77 @@
+.tally-bars {
+  display: grid;
+  gap: 4px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  color: var(--tally-fg);
+}
+
+.tally-bars__row {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 0.875rem;
+}
+
+.tally-bars__bar {
+  position: absolute;
+  inset: 0;
+  background: var(--tally-bars, var(--tally-accent));
+  border-radius: var(--tally-radius);
+  opacity: 0.16;
+  transform: scaleX(var(--tally-bar, 0));
+  transform-origin: left;
+  transition: transform var(--tally-duration, 600ms) var(--tally-ease, ease-out);
+}
+
+.tally-bars--grow .tally-bars__bar {
+  animation: tally-bars-grow var(--tally-duration, 600ms) var(--tally-ease, ease-out) both;
+  animation-delay: calc(var(--tally-i, 0) * 40ms);
+}
+
+.tally-bars__label {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tally-bars__label a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentcolor 35%, transparent);
+  text-underline-offset: 2px;
+}
+
+.tally-bars__label a:hover {
+  text-decoration-color: currentcolor;
+}
+
+.tally-bars__label a:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--tally-focus);
+  outline-offset: 2px;
+}
+
+.tally-bars__value {
+  position: relative;
+  flex: none;
+  font-weight: 500;
+}
+
+@keyframes tally-bars-grow {
+  from { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tally-bars__bar {
+    transition: none;
+    animation: none;
+  }
+}

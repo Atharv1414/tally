@@ -1,0 +1,60 @@
+.tally-meter {
+  --tally-meter-tone: var(--tally-good);
+  display: grid;
+  gap: 6px;
+  min-width: 120px;
+  color: var(--tally-fg);
+}
+
+.tally-meter--fair { --tally-meter-tone: var(--tally-warn); }
+.tally-meter--poor { --tally-meter-tone: var(--tally-bad); }
+
+.tally-meter__head {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  font-size: 0.875rem;
+}
+
+.tally-meter__label {
+  color: var(--tally-muted);
+}
+
+.tally-meter__value {
+  font-weight: 600;
+}
+
+.tally-meter__bar {
+  position: relative;
+  height: 8px;
+  overflow: hidden;
+  background: var(--tally-track);
+  border-radius: 999px;
+}
+
+.tally-meter__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--tally-meter-tone);
+  border-radius: inherit;
+  transform: scaleX(var(--tally-meter-fill, 0));
+  transform-origin: left;
+  transition:
+    transform var(--tally-meter-duration, var(--tally-duration, 600ms)) var(--tally-ease, ease-out),
+    background-color 200ms;
+}
+
+.tally-meter__mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--tally-surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tally-meter__fill {
+    transition: none;
+  }
+}

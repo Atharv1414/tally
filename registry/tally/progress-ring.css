@@ -1,0 +1,38 @@
+.tally-ring {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--tally-ring-size, 64px);
+  height: var(--tally-ring-size, 64px);
+  color: var(--tally-ring, var(--tally-accent));
+}
+
+.tally-ring svg {
+  grid-area: 1 / 1;
+  transform: rotate(-90deg);
+}
+
+.tally-ring__track {
+  fill: none;
+  stroke: var(--tally-track);
+}
+
+.tally-ring__bar {
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--tally-ring-duration, var(--tally-duration, 600ms)) var(--tally-ease, ease-out);
+}
+
+.tally-ring__center {
+  grid-area: 1 / 1;
+  font-size: calc(var(--tally-ring-size, 64px) * 0.24);
+  font-weight: 600;
+  color: var(--tally-fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tally-ring__bar {
+    transition: none;
+  }
+}

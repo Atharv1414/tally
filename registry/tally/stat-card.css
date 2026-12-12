@@ -1,0 +1,46 @@
+.tally-stat {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding: 16px 18px;
+  color: var(--tally-fg);
+  background: var(--tally-surface);
+  border: 1px solid var(--tally-border);
+  border-radius: calc(var(--tally-radius) + 4px);
+}
+
+.tally-stat__label {
+  font-size: 0.8125rem;
+  color: var(--tally-muted);
+}
+
+.tally-stat__row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.tally-stat__value {
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.tally-stat__trend {
+  flex: none;
+  margin-bottom: 4px;
+}
+
+.tally-stat__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+  font-size: 0.875rem;
+}
+
+.tally-stat__note {
+  font-size: 0.8125rem;
+  color: var(--tally-muted);
+}

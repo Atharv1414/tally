@@ -1,0 +1,21 @@
+name: Accessibility problem
+description: A component is hard to use with a screen reader, keyboard, zoom or reduced motion
+labels: [accessibility]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you hear or experience, and what would be better?
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Assistive tech, browser and OS
+      placeholder: VoiceOver, Safari 19, macOS 26

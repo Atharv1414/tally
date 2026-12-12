@@ -1,0 +1,27 @@
+.tally-delta {
+  --tally-delta-tone: var(--tally-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  font-size: 0.875em;
+  font-weight: 500;
+  color: var(--tally-delta-tone);
+  white-space: nowrap;
+}
+
+.tally-delta--good { --tally-delta-tone: var(--tally-good); }
+.tally-delta--bad { --tally-delta-tone: var(--tally-bad); }
+
+.tally-delta__icon {
+  flex: none;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tally-delta__period {
+  color: var(--tally-muted);
+  font-weight: 400;
+}

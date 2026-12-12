@@ -1,0 +1,54 @@
+/*
+ * Tally base tokens. Every Tally component imports this file.
+ * Colours follow the page's color-scheme, so set `color-scheme: light dark`
+ * (or `light` / `dark`) on :root. Override any token on :root or on a parent.
+ */
+:where(:root) {
+  --tally-font-numeric: inherit;
+  --tally-fg: light-dark(#17191c, #ecedef);
+  --tally-muted: light-dark(#5c636e, #a2a8b2);
+  --tally-surface: light-dark(#fff, #16181c);
+  --tally-track: light-dark(#e7e9ec, #2a2d33);
+  --tally-border: light-dark(#dcdfe4, #2f333a);
+  --tally-accent: light-dark(#0b6bcb, #5aa9f5);
+  --tally-good: light-dark(#0a7a45, #4cc98a);
+  --tally-bad: light-dark(#c0362c, #f27a6f);
+  --tally-warn: light-dark(#9a5b00, #f0b246);
+  --tally-focus: light-dark(#0b6bcb, #8cc4ff);
+  --tally-c1: light-dark(#0b6bcb, #5aa9f5);
+  --tally-c2: light-dark(#0f8a7e, #44c7b6);
+  --tally-c3: light-dark(#b0570a, #f2a052);
+  --tally-c4: light-dark(#7a4cc2, #b39af2);
+  --tally-c5: light-dark(#a8326f, #ee86ba);
+  --tally-heat-0: light-dark(#eceef1, #23262b);
+  --tally-heat-1: light-dark(#c4dcf5, #183a5c);
+  --tally-heat-2: light-dark(#86b8eb, #1f5d97);
+  --tally-heat-3: light-dark(#3f8fdc, #3586d4);
+  --tally-heat-4: light-dark(#0b5aa8, #7cbcf7);
+  --tally-radius: 6px;
+  --tally-duration: 600ms;
+  --tally-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tally-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.tally-num {
+  font-family: var(--tally-font-numeric);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(:root) {
+    --tally-duration: 0ms;
+  }
+}

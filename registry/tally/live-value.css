@@ -1,0 +1,44 @@
+.tally-live {
+  --tally-live-tone: var(--tally-muted);
+  display: inline-flex;
+  gap: 8px;
+  align-items: baseline;
+  color: var(--tally-fg);
+}
+
+.tally-live--good { --tally-live-tone: var(--tally-good); }
+.tally-live--bad { --tally-live-tone: var(--tally-bad); }
+
+.tally-live__label {
+  font-size: 0.875em;
+  color: var(--tally-muted);
+}
+
+.tally-live__value {
+  padding: 0 4px;
+  margin: 0 -4px;
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+.tally-live__value--flash {
+  animation: tally-live-flash 1.2s ease-out;
+}
+
+.tally-live__mark {
+  align-self: center;
+  fill: var(--tally-live-tone);
+}
+
+@keyframes tally-live-flash {
+  from {
+    color: var(--tally-live-tone);
+    background: color-mix(in srgb, var(--tally-live-tone) 16%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tally-live__value--flash {
+    animation: none;
+  }
+}
