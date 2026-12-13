@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react'
-import { formatNumber, useReducedMotion } from './tally-motion'
+import { extent, formatNumber, useReducedMotion } from './tally-motion'
 import './tally.css'
 import './bar-list.css'
 
@@ -32,7 +32,7 @@ export interface BarListProps {
 export function BarList({ items, label, format, locale, max, sort = true, limit, color, className }: BarListProps) {
   const reduced = useReducedMotion()
   const rows = (sort ? [...items].sort((a, b) => b.value - a.value) : items).slice(0, limit ?? items.length)
-  const top = max ?? Math.max(0, ...rows.map((r) => r.value))
+  const top = max ?? Math.max(0, extent(rows.map((r) => r.value))[1])
   const style = { '--tally-bars': color } as CSSProperties
 
   return (

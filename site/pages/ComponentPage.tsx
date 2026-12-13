@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react'
 import type { Doc } from '../docs'
+import sizes from '../sizes.json'
 import { parseProps } from '../lib/props'
 import { REGISTRY, fileName, items, sources } from '../lib/sources'
 import { Code } from '../ui/Code'
 import { Controls, type Values } from '../ui/Controls'
 import { PropsTable } from '../ui/PropsTable'
 import { Tabs } from '../ui/Tabs'
+import { href } from '../lib/router'
 
 export function ComponentPage({ doc }: { doc: Doc }) {
   const item = items.find((i) => i.name === doc.name)!
@@ -18,6 +20,7 @@ export function ComponentPage({ doc }: { doc: Doc }) {
   const files = item.files.map((f) => fileName(f.path))
   const depFiles = deps.flatMap((d) => items.find((i) => i.name === d)?.files.map((f) => fileName(f.path)) ?? [])
   const cli = `npx shadcn@latest add ${REGISTRY}/${doc.name}.json`
+  const size = (sizes as Record<string, { total: number }>)[doc.name]
 
   return (
     <article className="doc" aria-labelledby="doc-title">
@@ -25,6 +28,12 @@ export function ComponentPage({ doc }: { doc: Doc }) {
         <p className="eyebrow">{item.categories?.[0]}</p>
         <h1 id="doc-title">{item.title}</h1>
         <p className="lede">{item.description}</p>
+        <ul className="facts" aria-label="At a glance">
+          <li>{size ? `${(size.total / 1024).toFixed(1)} kB gzipped` : null}</li>
+          <li>No dependencies besides React</li>
+          <li>Light and dark</li>
+          <li>Reduced motion</li>
+        </ul>
       </header>
 
       <section className="demo" aria-label="Live preview">
@@ -70,7 +79,7 @@ export function ComponentPage({ doc }: { doc: Doc }) {
               <>
                 <p className="note">
                   Put these files in one folder, for example <code>src/components/tally/</code>. Every component also needs the two base files,{' '}
-                  <a href="#/docs/installation">shown on Installation</a>
+                  <a href={href('/docs/installation')}>shown on Installation</a>
                   {deps.length > 1 ? `, plus ${deps.filter((d) => d !== 'tally-base').join(', ')}` : ''}.
                 </p>
                 <Tabs

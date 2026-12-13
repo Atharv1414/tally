@@ -1,0 +1,52 @@
+{
+  "rolling-number": {
+    "js": 705,
+    "css": 749,
+    "total": 1454
+  },
+  "delta": {
+    "js": 716,
+    "css": 736,
+    "total": 1452
+  },
+  "sparkline": {
+    "js": 1633,
+    "css": 1057,
+    "total": 2690
+  },
+  "stat-card": {
+    "js": 2434,
+    "css": 1491,
+    "total": 3925
+  },
+  "progress-ring": {
+    "js": 869,
+    "css": 802,
+    "total": 1671
+  },
+  "threshold-meter": {
+    "js": 915,
+    "css": 881,
+    "total": 1796
+  },
+  "bar-list": {
+    "js": 808,
+    "css": 1047,
+    "total": 1855
+  },
+  "split-bar": {
+    "js": 968,
+    "css": 938,
+    "total": 1906
+  },
+  "activity-grid": {
+    "js": 1672,
+    "css": 1067,
+    "total": 2739
+  },
+  "live-value": {
+    "js": 826,
+    "css": 810,
+    "total": 1636
+  }
+}

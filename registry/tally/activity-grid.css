@@ -2,6 +2,7 @@
   --tally-heat-size: 12px;
   --tally-heat-gap: 3px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   max-width: 100%;
   font-size: 0.75rem;
@@ -9,6 +10,9 @@
 }
 
 .tally-heat__scroll {
+  /* Contain the hidden day labels, or they widen the page on phones. */
+  position: relative;
+  min-width: 0;
   max-width: 100%;
   padding: 2px;
   overflow-x: auto;

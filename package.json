@@ -11,13 +11,14 @@
   "scripts": {
     "dev": "npm run registry && vite",
     "registry": "node scripts/build-registry.mjs",
-    "build": "npm run registry && vite build",
+    "build": "npm run registry && vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "e2e": "playwright test",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . && stylelint \"registry/**/*.css\" \"site/**/*.scss\"",
-    "check": "npm run lint && npm run typecheck && npm test && npm run build"
+    "check": "npm run lint && npm run typecheck && npm test && node scripts/size.mjs --check && npm run build",
+    "size": "node scripts/size.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",
@@ -38,8 +39,10 @@
     "@vitejs/plugin-react": "^6.3.0",
     "eslint": "^10.15.0",
     "eslint-plugin-react-hooks": "^7.1.1",
+    "gifenc": "^1.0.3",
     "globals": "^17.14.0",
     "jsdom": "^29.1.1",
+    "pngjs": "^7.0.0",
     "sass": "^1.108.2",
     "stylelint": "^17.16.0",
     "stylelint-config-standard-scss": "^17.0.0",

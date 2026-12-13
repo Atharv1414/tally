@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { docByName, docs } from './docs'
-import { useRoute } from './lib/router'
+import { href, useRoute } from './lib/router'
+import { GUIDES, metaFor } from './lib/meta'
 import { items } from './lib/sources'
 import { ComponentPage } from './pages/ComponentPage'
 import { Home } from './pages/Home'
@@ -9,25 +10,12 @@ import { Theming } from './pages/Theming'
 import { Logo } from './ui/Logo'
 import { ThemeToggle } from './ui/Theme'
 
-const GUIDES: [string, string][] = [
-  ['installation', 'Installation'],
-  ['theming', 'Theming'],
-]
-
-function titleOf(route: string) {
-  const slug = route.replace(/^\/docs\//, '')
-  if (route === '/') return 'Tally: accessible data-display components for React'
-  const guide = GUIDES.find(([s]) => s === slug)
-  const item = items.find((i) => i.name === slug)
-  return `${guide?.[1] ?? item?.title ?? 'Not found'} | Tally`
-}
-
 function NotFound() {
   return (
     <article className="doc" aria-labelledby="doc-title">
       <h1 id="doc-title">Page not found</h1>
       <p>
-        <a href="#/">Go to the home page</a>
+        <a href={href('/')}>Go to the home page</a>
       </p>
     </article>
   )
@@ -41,7 +29,9 @@ export function App() {
   const first = useRef(true)
 
   useEffect(() => {
-    document.title = titleOf(route)
+    const meta = metaFor(route)
+    document.title = meta.title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description)
     setMenuOpen(false)
     if (first.current) {
       first.current = false
@@ -62,12 +52,12 @@ export function App() {
         Skip to content
       </a>
       <header className="top">
-        <a className="brand" href="#/" aria-label="Tally home">
+        <a className="brand" href={href('/')} aria-label="Tally home">
           <Logo />
           <span aria-hidden="true">tally</span>
         </a>
         <nav aria-label="Main" className="top__nav">
-          <a href="#/docs/installation" aria-current={isDocs ? 'page' : undefined}>
+          <a href={href('/docs/installation')} aria-current={isDocs ? 'page' : undefined}>
             Docs
           </a>
           <a href="https://github.com/Atharv1414/tally">GitHub</a>
@@ -91,7 +81,7 @@ export function App() {
               <ul aria-labelledby="g-start">
                 {GUIDES.map(([s, t]) => (
                   <li key={s}>
-                    <a href={`#/docs/${s}`} aria-current={slug === s ? 'page' : undefined}>
+                    <a href={href(`/docs/${s}`)} aria-current={slug === s ? 'page' : undefined}>
                       {t}
                     </a>
                   </li>
@@ -101,7 +91,7 @@ export function App() {
               <ul aria-labelledby="g-comp">
                 {docs.map((d) => (
                   <li key={d.name}>
-                    <a href={`#/docs/${d.name}`} aria-current={slug === d.name ? 'page' : undefined}>
+                    <a href={href(`/docs/${d.name}`)} aria-current={slug === d.name ? 'page' : undefined}>
                       {items.find((i) => i.name === d.name)?.title}
                     </a>
                   </li>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useSyncExternalStore } from 'react'
 
 const QUERY = '(prefers-reduced-motion: reduce)'
 
@@ -18,41 +18,6 @@ export function useReducedMotion(): boolean {
   return useSyncExternalStore(subscribe, getSnapshot, () => false)
 }
 
-const easeOut = (t: number) => 1 - Math.pow(1 - t, 3)
-
-/**
- * Moves a number toward `target` over `duration` ms. Jumps straight there
- * when motion is reduced or `duration` is 0. Starts at `from` on first render.
- */
-export function useTween(target: number, duration = 600, from = target): number {
-  const reduced = useReducedMotion()
-  const [value, setValue] = useState(reduced ? target : from)
-  const current = useRef(value)
-
-  useEffect(() => {
-    if (reduced || duration <= 0 || !Number.isFinite(target)) {
-      current.current = target
-      setValue(target)
-      return
-    }
-    const start = current.current
-    if (start === target) return
-    let frame = 0
-    const t0 = performance.now()
-    const step = (now: number) => {
-      const t = Math.min(1, (now - t0) / duration)
-      const next = start + (target - start) * easeOut(t)
-      current.current = next
-      setValue(next)
-      if (t < 1) frame = requestAnimationFrame(step)
-    }
-    frame = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(frame)
-  }, [target, duration, reduced])
-
-  return value
-}
-
 /** Formats with Intl.NumberFormat, caching the formatter per locale and options. */
 const cache = new Map<string, Intl.NumberFormat>()
 export function formatNumber(value: number, options?: Intl.NumberFormatOptions, locale?: string): string {
@@ -63,4 +28,15 @@ export function formatNumber(value: number, options?: Intl.NumberFormatOptions, 
     cache.set(key, f)
   }
   return f.format(value)
+}
+
+/** Smallest and largest value, without spreading (safe for very long arrays). */
+export function extent(values: Iterable<number>): [number, number] {
+  let min = Infinity
+  let max = -Infinity
+  for (const v of values) {
+    if (v < min) min = v
+    if (v > max) max = v
+  }
+  return min === Infinity ? [0, 0] : [min, max]
 }

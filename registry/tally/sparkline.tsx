@@ -1,5 +1,5 @@
-import { useId, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
-import { formatNumber, useReducedMotion } from './tally-motion'
+import { useId, useMemo, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
+import { extent, formatNumber, useReducedMotion } from './tally-motion'
 import './tally.css'
 import './sparkline.css'
 
@@ -31,8 +31,7 @@ export function summarize(data: number[], format?: Intl.NumberFormatOptions, loc
   const f = (n: number) => formatNumber(n, format, locale)
   const first = data[0]
   const last = data[data.length - 1]
-  const min = Math.min(...data)
-  const max = Math.max(...data)
+  const [min, max] = extent(data)
   if (data.length === 1) return `One value: ${f(last)}.`
   const trend = last > first ? 'rising' : last < first ? 'falling' : 'level'
   return `${data.length} values, ${trend} from ${f(first)} to ${f(last)}. Lowest ${f(min)}, highest ${f(max)}.`
@@ -57,14 +56,17 @@ export function Sparkline({
   const [active, setActive] = useState<number | null>(null)
   const pad = 2
   const n = data.length
-  const min = n ? Math.min(...data) : 0
-  const max = n ? Math.max(...data) : 0
-  const span = max - min || 1
-  const x = (i: number) => (n <= 1 ? width / 2 : pad + (i / (n - 1)) * (width - pad * 2))
-  const y = (v: number) => (max === min ? height / 2 : pad + (1 - (v - min) / span) * (height - pad * 2))
-  const line = data.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(2)},${y(v).toFixed(2)}`).join('')
-  const fill = n > 1 ? `${line}L${x(n - 1).toFixed(2)},${height}L${x(0).toFixed(2)},${height}Z` : ''
-  const summary = summarize(data, format, locale)
+  // Geometry depends only on the data and size, not on the pointer position.
+  const { x, y, line, fill } = useMemo(() => {
+    const [min, max] = extent(data)
+    const span = max - min || 1
+    const x = (i: number) => (n <= 1 ? width / 2 : pad + (i / (n - 1)) * (width - pad * 2))
+    const y = (v: number) => (max === min ? height / 2 : pad + (1 - (v - min) / span) * (height - pad * 2))
+    const line = data.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(2)},${y(v).toFixed(2)}`).join('')
+    const fill = n > 1 ? `${line}L${x(n - 1).toFixed(2)},${height}L${x(0).toFixed(2)},${height}Z` : ''
+    return { x, y, line, fill }
+  }, [data, n, width, height])
+  const summary = useMemo(() => summarize(data, format, locale), [data, format, locale])
   const nameOf = (i: number) => (pointLabel ? pointLabel(i) : `Point ${i + 1} of ${n}`)
   const shown = active ?? n - 1
   const readout = n ? `${nameOf(shown)}: ${formatNumber(data[shown], format, locale)}` : ''

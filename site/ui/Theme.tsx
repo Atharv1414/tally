@@ -1,25 +1,46 @@
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 
 type Mode = 'system' | 'light' | 'dark'
 const KEY = 'tally-theme'
+const EVENT = 'tally:theme'
 
-function apply(mode: Mode) {
+function read(): Mode {
+  try {
+    const v = localStorage.getItem(KEY)
+    return v === 'light' || v === 'dark' ? v : 'system'
+  } catch {
+    return 'system'
+  }
+}
+
+function subscribe(fn: () => void) {
+  window.addEventListener(EVENT, fn)
+  window.addEventListener('storage', fn)
+  return () => {
+    window.removeEventListener(EVENT, fn)
+    window.removeEventListener('storage', fn)
+  }
+}
+
+function save(mode: Mode) {
   const root = document.documentElement
+  try {
+    if (mode === 'system') localStorage.removeItem(KEY)
+    else localStorage.setItem(KEY, mode)
+  } catch {
+    // Storage can be blocked; the choice still applies to this page.
+  }
   if (mode === 'system') root.removeAttribute('data-theme')
   else root.setAttribute('data-theme', mode)
+  window.dispatchEvent(new Event(EVENT))
 }
 
 /** Cycles system, light and dark. index.html applies the saved choice before first paint. */
 export function ThemeToggle() {
-  const [mode, setMode] = useState<Mode>(() => (localStorage.getItem(KEY) as Mode) || 'system')
-  useEffect(() => {
-    apply(mode)
-    if (mode === 'system') localStorage.removeItem(KEY)
-    else localStorage.setItem(KEY, mode)
-  }, [mode])
+  const mode = useSyncExternalStore(subscribe, read, () => 'system' as Mode)
   const next: Mode = mode === 'system' ? 'light' : mode === 'light' ? 'dark' : 'system'
   return (
-    <button type="button" className="icon-btn theme-btn" onClick={() => setMode(next)} aria-label={`Theme: ${mode}. Switch to ${next}`}>
+    <button type="button" className="icon-btn theme-btn" onClick={() => save(next)} aria-label={`Theme: ${mode}. Switch to ${next}`}>
       <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
         {mode === 'light' ? (
           <>

@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
+import { extent } from './tally-motion'
 import './tally.css'
 import './activity-grid.css'
 
@@ -47,10 +48,10 @@ export interface Cell {
 export function buildGrid(data: ActivityDay[], weeks: number, weekStart: 0 | 1, end?: string): Cell[][] {
   const byDate = new Map<string, number>()
   for (const d of data) byDate.set(d.date.slice(0, 10), (byDate.get(d.date.slice(0, 10)) ?? 0) + d.value)
-  const last = end ? toUtc(end) : data.length ? Math.max(...data.map((d) => toUtc(d.date))) : toUtc(toIso(Date.now()))
+  const last = end ? toUtc(end) : data.length ? extent(data.map((d) => toUtc(d.date)))[1] : toUtc(toIso(Date.now()))
   const lastCol = last - (((new Date(last).getUTCDay() - weekStart + 7) % 7) * DAY)
   const first = lastCol - (weeks - 1) * 7 * DAY
-  const max = Math.max(0, ...byDate.values())
+  const max = Math.max(0, extent(byDate.values())[1])
   const rows: Cell[][] = Array.from({ length: 7 }, () => [])
   for (let w = 0; w < weeks; w++) {
     for (let r = 0; r < 7; r++) {

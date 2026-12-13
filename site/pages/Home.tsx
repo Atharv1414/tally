@@ -10,6 +10,7 @@ import { useReducedMotion } from '../../registry/tally/tally-motion'
 import { activity, seeded, walk } from '../lib/data'
 import { REGISTRY, items } from '../lib/sources'
 import { Code } from '../ui/Code'
+import { href } from '../lib/router'
 
 const commits = activity(380)
 const baseTrend = walk(14, 300, 70, 5)
@@ -26,7 +27,11 @@ function useTicker(paused: boolean) {
 
 function Dashboard() {
   const reduced = useReducedMotion()
-  const [paused, setPaused] = useState(reduced)
+  const [paused, setPaused] = useState(false)
+  // The prerendered page assumes full motion; pause once we know the user's setting.
+  useEffect(() => {
+    if (reduced) setPaused(true)
+  }, [reduced])
   const tick = useTicker(paused)
   const r = seeded(tick + 1)
   const wobble = (base: number, spread: number) => Math.round(base + (tick ? (r() - 0.45) * spread : 0))
@@ -119,10 +124,10 @@ export function Home() {
           lists and heatmaps. Copy them into your app, or install one with the shadcn CLI.
         </p>
         <div className="hero__actions">
-          <a className="btn btn--primary" href="#/docs/installation">
+          <a className="btn btn--primary" href={href('/docs/installation')}>
             Get started
           </a>
-          <a className="btn" href="#/docs/stat-card">
+          <a className="btn" href={href('/docs/stat-card')}>
             Browse components
           </a>
           <a className="btn btn--quiet" href="https://github.com/Atharv1414/tally">
@@ -155,7 +160,7 @@ export function Home() {
             .filter((i) => i.type === 'registry:ui')
             .map((i) => (
               <li key={i.name}>
-                <a href={`#/docs/${i.name}`}>
+                <a href={href(`/docs/${i.name}`)}>
                   <span className="gallery__name">{i.title}</span>
                   <span className="gallery__desc">{i.description}</span>
                 </a>

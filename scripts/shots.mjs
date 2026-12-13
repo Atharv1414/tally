@@ -20,7 +20,7 @@ await shot('dashboard-light', { clip: '.dash' })
 await shot('dashboard-dark', { scheme: 'dark', clip: '.dash' })
 await shot('home-light', { full: false, height: 900 })
 await shot('home-dark', { scheme: 'dark', height: 900 })
-await shot('docs-sparkline', { path: '#/docs/sparkline', height: 900 })
+await shot('docs-sparkline', { path: 'docs/sparkline/', height: 900 })
 await shot('phone', { path: '', width: 390, height: 844, scale: 2 })
 
 // Social preview: 1280x640, the dashboard beside the pitch.

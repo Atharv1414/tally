@@ -239,3 +239,15 @@ describe('SplitBar', () => {
     expect(container.querySelectorAll('.tally-split__seg')[1]).toHaveAttribute('data-on')
   })
 })
+
+describe('large data', () => {
+  it('handles 200,000 points without overflowing the stack', async () => {
+    const { extent } = await import('../registry/tally/tally-motion')
+    const big = Array.from({ length: 200000 }, (_, i) => (i % 201) - 100)
+    expect(extent(big)).toEqual([-100, 100])
+    expect(extent([])).toEqual([0, 0])
+    expect(summarize(big)).toMatch(/^200000 values/)
+    const days = Array.from({ length: 200000 }, (_, i) => ({ date: new Date(Date.UTC(2000, 0, 1) + i * 86400000).toISOString().slice(0, 10), value: i % 7 }))
+    expect(buildGrid(days, 4, 1)).toHaveLength(7)
+  })
+})
